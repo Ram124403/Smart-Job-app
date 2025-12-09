@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="home-wrapper">
+
+    <!-- HERO CARD -->
+    <section class="hero-card mb-5">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <!-- LEFT SIDE: TEXT + SEARCH -->
+                <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
+                    <h1 class="display-4 fw-bold mb-3">Find Your Dream Job</h1>
+                    <p class="fs-5 text-muted mb-4">
+                        Search, apply, and manage your career in one smart platform.
+                    </p>
+
+                    <form method="get" action="{% url 'api_job_list' %}" class="row g-2">
+                        <div class="col-12 col-md-5">
+                            <input
+                                type="text"
+                                name="q"
+                                class="form-control form-control-lg"
+                                placeholder="Job title, skills, or company"
+                            >
+                        </div>
+                        <div class="col-12 col-md-5">
+                            <input
+                                type="text"
+                                name="loc"
+                                class="form-control form-control-lg"
+                                placeholder="Location (Hyderabad, Bangalore...)"
+                            >
+                        </div>
+                        <div class="col-12 col-md-2">
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RIGHT SIDE: LOGO -->
+                <div class="col-lg-6 col-md-12 text-center">
+                    <img src="{% static 'images/logo.png' %}" alt="Job Logo" class="img-fluid" style="max-width: 300px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JOB CAROUSEL SECTION -->
+    <section class="featured-jobs-section mb-5">
+        <div class="container-fluid">
+            <h2 class="section-title mb-4">
+                <i class="fas fa-briefcase"></i> Featured Jobs
+            </h2>
+
+            {% if latest_jobs %}
+                <div id="jobsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                    <div class="carousel-inner">
+                        {% for job in latest_jobs %}
+                            <div class="carousel-item {% if forloop.first %}active{% endif %}" data-bs-interval="6000">
+                                <div class="row g-4 align-items-stretch">
+                                    <!-- Job Image -->
+                                    <div class="col-lg-6 col-md-12">
+                                        <div class="job-carousel-image">
+                                            {% if job.job_image %}
+                                                <img src="{{ job.job_image.url }}" alt="{{ job.title }}" class="img-fluid rounded-4">
+                                            {% else %}
+                                                <div class="placeholder-image rounded-4 bg-light d-flex align-items-center justify-content-center">
+                                                    <div class="text-center">
+                                                        <i class="fas fa-image fa-3x text-muted mb-3"></i>
+                                                        <p class="text-muted">No image available</p>
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                    <!-- Job Details -->
+                                    <div class="col-lg-6 col-md-12">
+                                        <div class="job-carousel-details h-100 d-flex flex-column justify-content-between">
+                                            <div>
+                                                <div class="d-flex align-items-center gap-3 mb-3">
+                                                    {% if job.company_logo %}
+                                                        <img src="{{ job.company_logo.url }}" alt="{{ job.company }}" class="company-logo-carousel">
+                                                    {% else %}
+                                                        <div class="company-logo-placeholder">
+                                                            <i class="fas fa-building"></i>
+                                                        </div>
+                                                    {% endif %}
+                                                    <div>
+                                                        <h3 class="mb-0">{{ job.title }}</h3>
+                                                        <p class="text-primary fw-bold mb-0">{{ job.company }}</p>
+                                                    </div>
+                                                </div>
+
+                                                <div class="job-badges mb-3">
+                                                    <span class="badge bg-info text-dark">
+                                                        <i class="fas fa-map-marker-alt"></i> {{ job.location }}
+                                                    </span>
+                                                    {% if job.job_type %}
+                                                        <span class="badge bg-success">
+                                                            <i class="fas fa-clock"></i> {{ job.get_job_type_display|default:job.job_type }}
+                                                        </span>
+                                                    {% endif %}
+                                                    {% if job.salary %}
+                                                        <span class="badge bg-warning text-dark">
+                                                            <i class="fas fa-rupee-sign"></i> {{ job.salary }}
+                                                        </span>
+                                                    {% endif %}
+                                                </div>
+
+                                                <div class="job-meta mb-3">
+                                                    {% if job.experience_required %}
+                                                        <p class="mb-2">
+                                                            <i class="fas fa-user-tie text-info"></i> <strong>Experience:</strong> {{ job.experience_required }}
+                                                        </p>
+                                                    {% endif %}
+                                                    <p class="mb-2">
+                                                        <i class="fas fa-calendar-alt text-muted"></i> <strong>Posted:</strong> {{ job.posted_at|date:"M d, Y" }}
+                                                    </p>
+                                                    {% if job.last_date %}
+                                                        <p class="mb-0">
+                                                            <i class="fas fa-hourglass-end text-danger"></i> <strong>Apply Before:</strong> {{ job.last_date|date:"M d, Y" }}
+                                                        </p>
+                                                    {% endif %}
+                                                </div>
+
+                                                <p class="job-description text-muted">
+                                                    {{ job.description|truncatewords:30 }}
+                                                </p>
+                                            </div>
+
+                                            <a href="{% url 'job_detail' job.pk %}" class="btn btn-primary btn-lg w-100 mt-3">
+                                                <i class="fas fa-eye"></i> View Full Details
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Carousel Controls -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#jobsCarousel" data-bs-slide="prev" style="left: -60px;">
+                        <i class="fas fa-chevron-left fa-2x text-primary"></i>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#jobsCarousel" data-bs-slide="next" style="right: -60px;">
+                        <i class="fas fa-chevron-right fa-2x text-primary"></i>
+                    </button>
+
+                    <!-- Carousel Indicators -->
+                    <div class="carousel-indicators mt-4">
+                        {% for job in latest_jobs %}
+                            <button type="button" data-bs-target="#jobsCarousel" data-bs-slide-to="{{ forloop.counter0 }}" class="{% if forloop.first %}active{% endif %} carousel-dot" aria-label="Slide {{ forloop.counter }}">
+                                {{ job.company|truncatewords:1 }}
+                            </button>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <i class="fas fa-info-circle"></i> No jobs posted yet. Ask admin to add some from Django admin panel.
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- MY APPLICATIONS SECTION (If User is Logged In) -->
+    {% if user.is_authenticated %}
+    <section class="applications-section mb-5">
+        <div class="container-fluid">
+            <h2 class="section-title mb-4">
+                <i class="fas fa-clipboard-list"></i> My Job Applications
+            </h2>
+
+            {% if applications %}
+                <div class="applications-grid">
+                    {% for app in applications %}
+                        <div class="application-card">
+                            <div class="app-header">
+                                <h3>{{ app.job.title }}</h3>
+                                <span class="app-status status-{{ app.status|lower }}">{{ app.get_status_display }}</span>
+                            </div>
+
+                            <div class="app-body">
+                                <p class="app-company">
+                                    <strong><i class="fas fa-building"></i> Company:</strong> {{ app.job.company }}
+                                </p>
+                                <p class="app-location">
+                                    <strong><i class="fas fa-map-marker-alt"></i> Location:</strong> {{ app.job.location }}
+                                </p>
+                                <p class="app-date">
+                                    <strong><i class="fas fa-calendar"></i> Applied on:</strong> {{ app.applied_at|date:"M d, Y" }}
+                                </p>
+                                {% if app.experience %}
+                                <p class="app-experience">
+                                    <strong><i class="fas fa-user-tie"></i> Experience:</strong> {{ app.experience }}
+                                </p>
+                                {% endif %}
+                            </div>
+
+                            <div class="app-footer">
+                                <a href="{% url 'job_detail' app.job.pk %}" class="app-link">
+                                    <i class="fas fa-eye"></i> View Job
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-applications">
+                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                    <p>You haven't applied to any jobs yet.</p>
+                    <a href="{% url 'api_job_list' %}" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Browse Jobs
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+
+

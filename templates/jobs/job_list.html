@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>All Jobs</h1>
+
+{% if jobs %}
+    <ul>
+        {% for job in jobs %}
+            <li style="margin-bottom: 12px;">
+                <a href="{% url 'job_detail' job.pk %}">
+                    <strong>{{ job.title }}</strong>
+                </a>
+                – {{ job.company }} | {{ job.location }}
+                <br>
+                <small>
+                    {{ job.get_job_type_display }} |
+                    Posted: {{ job.posted_at|date:"M d, Y" }}
+                </small>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No jobs available yet.</p>
+{% endif %}
+{% endblock %}

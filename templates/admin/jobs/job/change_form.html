@@ -1,0 +1,54 @@
+{% extends "admin/change_form.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script src="{% static 'admin/js/date_picker_fix.js' %}"></script>
+    <style>
+        /* Ensure date fields are properly styled */
+        .field-last_date input[type="date"],
+        .field-last_date .vDateField {
+            width: 100%;
+            max-width: 300px;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .field-last_date input[type="date"]:focus,
+        .field-last_date .vDateField:focus {
+            border-color: #79aec8;
+            box-shadow: 0 0 5px rgba(121, 174, 200, 0.3);
+            outline: none;
+        }
+        
+        /* Help text styling */
+        .field-last_date .help {
+            margin-top: 5px;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+{% endblock %}
+
+{% block form_top %}
+    {{ block.super }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default value for last_date field (30 days from today)
+            const lastDateInput = document.getElementById('id_last_date');
+            if (lastDateInput && !lastDateInput.value) {
+                const today = new Date();
+                const thirtyDaysLater = new Date(today);
+                thirtyDaysLater.setDate(thirtyDaysLater.getDate() + 30);
+                
+                const year = thirtyDaysLater.getFullYear();
+                const month = String(thirtyDaysLater.getMonth() + 1).padStart(2, '0');
+                const day = String(thirtyDaysLater.getDate()).padStart(2, '0');
+                
+                lastDateInput.value = `${year}-${month}-${day}`;
+            }
+        });
+    </script>
+{% endblock %}

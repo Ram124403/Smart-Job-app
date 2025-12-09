@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Job Search</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+<header class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <div class="navbar-brand d-flex align-items-center gap-2">
+            <img src="{% static 'images/logo.png' %}" alt="Logo" class="nav-logo" style="width: 40px; height: 40px; border-radius: 8px;">
+            <span class="brand" style="font-size: 26px; font-weight: 700; color: #4fa3ff;">Smart Job Search</span>
+        </div>
+
+        <nav class="nav-links d-flex align-items-center gap-3">
+            <!-- Home -->
+            <a href="{% url 'home' %}" class="text-light text-decoration-none">Home</a>
+
+            <!-- Live Jobs -->
+            <a href="{% url 'api_job_list' %}" class="text-light text-decoration-none">Live Jobs</a>
+
+            <!-- About -->
+            <a href="{% url 'about' %}" class="text-light text-decoration-none">About</a>
+
+            {% if user.is_authenticated %}
+                <!-- Profile -->
+                <a href="{% url 'profile' %}" class="text-light text-decoration-none">Profile</a>
+
+                <!-- Logout -->
+                <form method="post" action="{% url 'logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="text-light text-decoration-none">Login</a>
+                <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Sign Up</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container mt-4">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-light text-center py-3 mt-5">
+        <p class="mb-0">&copy; 2025 Smart Job Search & Apply System</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Auto-hide flash messages after 4 seconds
+        setTimeout(() => {
+            const msgs = document.querySelectorAll('.alert');
+            msgs.forEach(m => {
+                const alert = new bootstrap.Alert(m);
+                alert.close();
+            });
+        }, 4000);
+    </script>
+</body>
+</html>
+
+

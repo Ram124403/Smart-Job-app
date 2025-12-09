@@ -1,0 +1,161 @@
+/**
+ * Admin custom styling for date fields
+ * Ensures proper display and validation warnings
+ */
+
+/* Highlight the Important Dates fieldset */
+.form-row.field-last_date {
+    background-color: #fff3cd;
+    border-left: 4px solid #d63031;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+.form-row.field-last_date label {
+    color: #d63031;
+    font-weight: bold;
+}
+
+.form-row.field-last_date input[type="date"],
+.form-row.field-last_date .vDateField {
+    border: 2px solid #d63031;
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.form-row.field-last_date input[type="date"]:focus,
+.form-row.field-last_date .vDateField:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 8px rgba(212, 48, 48, 0.3);
+    outline: none;
+}
+
+/* Help text styling */
+.form-row.field-last_date .help {
+    color: #d63031;
+    font-weight: bold;
+    margin-top: 8px;
+    display: block;
+}
+
+/* Error message styling */
+.errorlist {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    padding: 12px;
+    margin: 10px 0;
+    color: #721c24;
+    list-style: none;
+    padding-left: 0;
+}
+
+.errorlist li {
+    padding: 5px 0;
+    font-weight: bold;
+}
+
+.errorlist li::before {
+    content: "❌ ";
+    margin-right: 5px;
+}
+
+/* Fieldset styling */
+fieldset.module h2 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+fieldset.module {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+/* Important dates fieldset highlight */
+.form-row.field-last_date,
+fieldset.module:has(.field-last_date) {
+    background-color: #fff8e1;
+    border-left: 4px solid #d63031;
+}
+
+/* Success styling for future dates */
+.form-row.field-last_date input[type="date"]:valid {
+    border-color: #10b981;
+}
+
+/* Date input placeholder */
+.form-row.field-last_date input[type="date"]::placeholder {
+    color: #999;
+}
+
+/* Admin submit button area */
+.submit-row {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.submit-row input {
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Calendar widget styling */
+.calendarbox {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 10px;
+}
+
+.calendarbox table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.calendarbox th {
+    background-color: #417690;
+    color: white;
+    padding: 8px 5px;
+    font-weight: bold;
+}
+
+.calendarbox td {
+    padding: 8px 5px;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+.calendarbox td.today {
+    background-color: #ffd700;
+    color: black;
+    font-weight: bold;
+}
+
+.calendarbox td.selected {
+    background-color: #2563eb;
+    color: white;
+    font-weight: bold;
+}
+
+.calendarbox td:hover {
+    background-color: #e8f0f8;
+    cursor: pointer;
+}
+
+/* Disable old year links */
+.calendarbox a[style*="opacity: 0.3"] {
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+    color: #999 !important;
+}

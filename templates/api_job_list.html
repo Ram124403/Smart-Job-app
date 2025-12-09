@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Live Jobs (Adzuna API)</h1>
+
+<form method="get" class="job-search-form" style="margin-bottom: 20px;">
+    <input type="text" name="q" placeholder="Job title, skills…" value="{{ query }}">
+    <input type="text" name="loc" placeholder="Location (Hyderabad, Bangalore…)" value="{{ location }}">
+    <button type="submit">Search</button>
+</form>
+
+{% if error %}
+    <p style="color: red;">Error: {{ error }}</p>
+{% endif %}
+
+{% if jobs %}
+    <ul style="list-style: none; padding: 0;">
+        {% for job in jobs %}
+            <li style="border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 6px;">
+                <h3>{{ job.title }}</h3>
+                <p>
+                    <strong>Company:</strong>
+                    {{ job.company.display_name|default:"Not specified" }}
+                </p>
+                <p>
+                    <strong>Location:</strong>
+                    {{ job.location.display_name }}
+                </p>
+                {% if job.salary_min or job.salary_max %}
+                    <p>
+                        <strong>Salary:</strong>
+                        {% if job.salary_min %}₹{{ job.salary_min|floatformat:0 }}{% endif %}
+                        {% if job.salary_max %} - ₹{{ job.salary_max|floatformat:0 }}{% endif %}
+                    </p>
+                {% endif %}
+                <p>
+                    {{ job.description|truncatewords:40 }}
+                </p>
+                <p>
+                    <a href="{{ job.redirect_url }}" target="_blank">View & Apply</a>
+                </p>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No jobs found for this search.</p>
+{% endif %}
+{% endblock %}

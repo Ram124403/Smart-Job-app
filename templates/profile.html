@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="profile-section">
+
+    <!-- LEFT SIDE: USER DETAILS -->
+    <div class="profile-card">
+
+        <h1>Your Profile</h1>
+
+       <div class="profile-header">
+                {% if request.user.profile.profile_image and request.user.profile.profile_image.name %}
+                    <!-- User has uploaded a profile image -->
+                    <img src="{{ request.user.profile.profile_image.url }}" alt="Profile Picture" class="profile-img">
+                {% else %}
+                    <!-- No image yet – show a default picture -->
+                    <img src="{% static 'images/default-profile.png' %}" alt="Default Profile" class="profile-img">
+                {% endif %}
+        </div>
+
+        <h2 class="username">{{ request.user.profile.full_name }}</h2>
+
+        <p><strong>Email:</strong> {{ request.user.email }}</p>
+        
+        <p><strong>Skills:</strong> {{ request.user.profile.skills }}</p>
+
+        <p><strong>Bio:</strong><br>{{ request.user.profile.bio }}</p>
+
+        <p><strong>Work Experience:</strong><br>{{ request.user.profile.work_experience }}</p>
+
+        <p><strong>Education:</strong><br>{{ request.user.profile.education }}</p>
+
+        {% if request.user.profile.resume %}
+        <p><strong>Resume:</strong> 
+            <a href="{{ request.user.profile.resume.url }}" download>Download Resume</a>
+        </p>
+        {% endif %}
+
+    </div>
+
+
+    <!-- RIGHT SIDE: EDIT FORM -->
+    <div class="profile-form-wrapper">
+
+        <h2>Edit Profile</h2>
+
+        <form method="POST" enctype="multipart/form-data" class="profile-form">
+            {% csrf_token %}
+
+            <h3>Account Info</h3>
+            {{ u_form.as_p }}
+
+            <h3>Profile Info</h3>
+            {{ p_form.as_p }}
+
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

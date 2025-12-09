@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1 class="mb-3">Live Jobs</h1>
+
+    <!-- Search form -->
+    <form method="get" class="d-flex gap-2 mb-4">
+        <input
+            type="text"
+            name="q"
+            class="form-control"
+            placeholder="Job title, skills, or company"
+            value="{{ query }}"
+        >
+        <input
+            type="text"
+            name="loc"
+            class="form-control"
+            placeholder="Location (Hyderabad, Bangalore...)"
+            value="{{ location }}"
+        >
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+    </form>
+
+    {% if error %}
+        <div class="alert alert-danger">
+            Error: {{ error }}
+        </div>
+    {% endif %}
+
+    {% if jobs %}
+        <ul class="list-unstyled">
+            {% for job in jobs %}
+                <li class="mb-3 p-3 border rounded">
+                    <h4>{{ job.title }}</h4>
+
+                    <p class="mb-1">
+                        <strong>Company:</strong>
+                        {{ job.company.display_name|default:"Not specified" }}
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Location:</strong>
+                        {{ job.location.display_name }}
+                    </p>
+
+                    {% if job.salary_min or job.salary_max %}
+                        <p class="mb-1">
+                            <strong>Salary:</strong>
+                            {% if job.salary_min %}₹{{ job.salary_min|floatformat:0 }}{% endif %}
+                            {% if job.salary_max %} - ₹{{ job.salary_max|floatformat:0 }}{% endif %}
+                        </p>
+                    {% endif %}
+
+                    <p class="mb-2">
+                        {{ job.description|truncatewords:40 }}
+                    </p>
+
+                    <a href="{{ job.redirect_url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                        View & Apply
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No jobs found for this search.</p>
+    {% endif %}
+</div>
+{% endblock %}

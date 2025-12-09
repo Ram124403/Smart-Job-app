@@ -1,0 +1,73 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <style>
+        /* Fix date picker calendar styling */
+        .calendarbox {
+            width: 250px;
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .calendarbox table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .calendarbox th, .calendarbox td {
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .calendarbox th {
+            background-color: #417690;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .calendarbox td.today {
+            background-color: #ffa;
+        }
+        
+        .calendarbox td.selected {
+            background-color: #79aec8;
+            color: white;
+        }
+        
+        .calendarbox td:hover {
+            background-color: #e8f0f8;
+            cursor: pointer;
+        }
+        
+        .calendarbox .month {
+            padding: 10px;
+            text-align: center;
+            background-color: #f8f8f8;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        /* Fix date input fields */
+        .vDateField {
+            min-width: 120px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .vDateField:focus {
+            border-color: #79aec8;
+            box-shadow: 0 0 5px rgba(121, 174, 200, 0.3);
+            outline: none;
+        }
+    </style>
+    <script src="{% static 'admin/js/date_picker_fix.js' %}"></script>
+{% endblock %}
