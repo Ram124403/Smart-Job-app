@@ -44,6 +44,9 @@ Manage applicants
 
 View submitted application forms
 
+<img width="1906" height="819" alt="Screenshot 2025-12-09 212904" src="https://github.com/user-attachments/assets/502b5e2e-f35f-404e-bb4d-ea6d6889fff6" />
+
+
 <img width="1886" height="909" alt="Screenshot 2025-12-09 212143" src="https://github.com/user-attachments/assets/a259c39f-7cf1-47fa-982b-50206611e4e0" />
 
 
